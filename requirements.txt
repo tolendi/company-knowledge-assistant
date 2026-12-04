@@ -1,0 +1,25 @@
+# Company Knowledge Assistant
+# Python 3.12.2
+#
+# Dependencies will be added and pinned incrementally
+# after compatibility and functionality checks.
+
+# Document processing
+# PyMuPDF
+
+# Embeddings and vector storage
+# sentence-transformers
+# chromadb
+# numpy
+
+# Local LLM integration
+# httpx
+
+# Testing
+# pytest
+
+# Evaluation
+# pandas
+
+# User interface
+# streamlit

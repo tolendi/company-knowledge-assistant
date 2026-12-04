@@ -1,0 +1,39 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Raw documents
+data/raw/*
+!data/raw/.gitkeep
+
+# Processed documents
+data/processed/*
+!data/processed/.gitkeep
+
+# Vector database
+data/chroma/*
+!data/chroma/.gitkeep
+
+# Local IDE settings
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
