@@ -3,15 +3,15 @@
 ## Project Status
 
 - Project: Company Knowledge Assistant
-- Version: 0.1.0-dev
+- Version: 0.2.0-dev
 - Development started: 2026-12-02
-- Last updated: 2026-12-04
-- Current stage: Stage 2 — Document Loading and Chunking
+- Last updated: 2026-12-05
+- Current stage: tage 3 — Embeddings and Vector Database
 
 ## Development Roadmap
 
 - [x] Stage 1. Project Setup
-- [ ] Stage 2. Document Loading and Chunking
+- [x] Stage 2. Document Loading and Chunking
 - [ ] Stage 3. Embeddings and Vector Database
 - [ ] Stage 4. Retrieval and Generation
 - [ ] Stage 5. Insufficient Context Handling
@@ -108,34 +108,79 @@ for the complete document registry.
 | Project Setup | Completed |
 | Documentation | Initial version completed |
 | Knowledge Base | Prepared |
-| Document Loader | Pending |
-| Chunker | Pending |
+| Document Loader | Completed |
+| Chunker | Completed |
 | Embedding Model | Pending |
 | Vector Store | Pending |
 | Retriever | Pending |
 | Generator | Pending |
 | Response Validation | Pending |
-| Automated Tests | Pending |
+| Automated Tests | Initial tests completed (28 passed) |
 | Evaluation Pipeline | Pending |
 | Streamlit Interface | Pending |
 
 ### Pending Validation
 
-- PDF content and text extraction quality.
 - Dependency compatibility.
 - Local LLM API connectivity.
 - Embedding model performance.
 - Retrieval and generation quality.
 
+## Stage 2. Document Loading and Chunking
+
+**Date:** 2026-12-05
+
+### Completed
+
+- Implemented Document and Chunk data structures.
+- Implemented PDF, TXT, and Markdown loading.
+- Added text cleaning and file validation.
+- Preserved source filenames, page numbers, and character offsets.
+- Implemented configurable character-based chunking with word-boundary adjustment and overlap.
+- Created the document preparation pipeline.
+- Added chunk ID and position validation.
+- Saved processed chunks in JSONL format.
+- Implemented 28 automated tests; all passed.
+
+### Results
+
+| Parameter | Value |
+|---|---|
+| Source files | 10 |
+| Non-empty PDF pages | 176 |
+| Generated chunks | 795 |
+| Unique chunk IDs | 795 |
+| Chunk size | 800 characters |
+| Target overlap | 150 characters |
+| Minimum chunk length | 158 characters |
+| Maximum chunk length | 800 characters |
+| Average chunk length | 725.23 characters |
+| Output | data/processed/chunks.jsonl |
+| Output size | 1.2 MB |
+| Automated tests | 28 passed |
+
+### Dependencies
+
+- PyMuPDF 2.2
+- Pytest 9.2.0
+
+### Known Limitations
+
+- Scanned PDFs without a text layer are not supported.
+- PDF extraction may contain merged words.
+- Chunks do not cross page boundaries.
+- Actual overlap may be smaller than the configured value.
+- Chunk length in embedding model tokens has not yet been validated.
+- Legal document currency has not been independently verified.
+
 ## Next Stage
 
-### Stage 2. Document Loading and Chunking
+### Stage 3. Embeddings and Vector Database
 
-- Validate PyMuPDF compatibility.
-- Define document and chunk data structures.
-- Implement PDF document loading.
-- Extract text and page metadata.
-- Validate extracted content.
-- Implement configurable text chunking.
-- Verify chunk boundaries and metadata preservation.
-- Save processed documents locally.
+- Validate Sentence Transformers and ChromaDB compatibility.
+- Load multilingual-e5-small on CPU.
+- Validate chunk lengths using the model tokenizer.
+- Generate document embeddings using the required passage prefix.
+- Store embeddings and source metadata in ChromaDB.
+- Verify persistent vector storage.
+- Add automated tests for the implemented components.
