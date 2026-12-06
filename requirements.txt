@@ -8,9 +8,11 @@
 pymupdf==2.2
 
 # Embeddings and vector storage
-# sentence-transformers
-# chromadb
-# numpy
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+sentence-transformers==6.3.0
+chromadb==1.5.9
+numpy==2.5.5
 
 # Local LLM integration
 # httpx
