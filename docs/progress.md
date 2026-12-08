@@ -13,7 +13,7 @@
 - [x] Stage 1. Project Setup
 - [x] Stage 2. Document Loading and Chunking
 - [x] Stage 3. Embeddings and Vector Database
-- [ ] Stage 4. Retrieval and Generation
+- [x] Stage 4. Retrieval and Generation
 - [ ] Stage 5. Insufficient Context Handling
 - [ ] Stage 6. Automated Testing
 - [ ] Stage 7. RAG Evaluation
@@ -73,6 +73,17 @@
 - Verified index persistence after application restart.
 - Added automated tests for embedding and vector storage components.
 
+### Stage 5 — Insufficient Context Handling
+
+**Date:** 2026-12-08
+
+- Added cosine distance threshold for relevance filtering.
+- Calibrated the initial threshold using in-domain and out-of-domain queries.
+- Added filtering before context construction and LLM generation.
+- Added a refusal response when no relevant chunks are found.
+- Added unit and integration tests for relevance filtering and refusal behavior.
+- Verified in-domain and out-of-domain questions through the CLI.
+
 ## Development Environment and Technology Stack
 
 | Component | Configuration |
@@ -93,11 +104,4 @@
 
 ## Next Stage
 
-### Stage 4. Retrieval and Generation
-
-- Implement semantic search in ChromaDB.
-- Convert user questions into embeddings.
-- Evaluate retrieval relevance.
-- Integrate answer generation through Qwen3-4B.
-- Pass retrieved document chunks as LLM context.
-- Preserve references to source documents and pages.
+### Stage 5. Abstention
