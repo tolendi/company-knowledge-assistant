@@ -104,4 +104,4 @@
 
 ## Next Stage
 
-### Stage 5. Abstention
+### Stage 5. Insufficient Context Handling
