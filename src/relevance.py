@@ -1,5 +1,4 @@
-DISTANCE_THRESHOLD = 0.17
-
+from src.config import DISTANCE_THRESHOLD
 
 def filter_relevant_results(
     results: list[dict],

@@ -5,8 +5,8 @@
 - Project: Company Knowledge Assistant
 - Version: 0.3.0-dev
 - Development started: 2026-12-02
-- Last updated: 2026-12-06
-- Current stage: Stage 4 — Retrieval and Generation
+- Last updated: 2026-12-10
+- Current stage: Stage 6 — Automated Testing
 
 ## Development Roadmap
 
@@ -14,7 +14,7 @@
 - [x] Stage 2. Document Loading and Chunking
 - [x] Stage 3. Embeddings and Vector Database
 - [x] Stage 4. Retrieval and Generation
-- [ ] Stage 5. Insufficient Context Handling
+- [x] Stage 5. Insufficient Context Handling
 - [ ] Stage 6. Automated Testing
 - [ ] Stage 7. RAG Evaluation
 - [ ] Stage 8. Chunking Experiment
@@ -61,28 +61,42 @@
 
 **Date:** 2026-12-06
 
-- Validated Sentence Transformers compatibility with the Python environment.
 - Integrated multilingual-e5-small with CPU inference.
-- Verified embedding generation and semantic similarity.
 - Implemented E5 `passage:` and `query:` prefixes.
-- Checked vector dimensions and model input sequence limits.
-- Integrated persistent ChromaDB storage.
-- Implemented document chunk embedding and vector indexing.
+- Verified embedding dimensions and model input limits.
+- Integrated persistent ChromaDB storage with cosine distance.
+- Implemented document embedding and vector indexing.
 - Stored source text, unique IDs, and metadata.
-- Verified duplicate handling during repeated indexing.
-- Verified index persistence after application restart.
+- Verified duplicate handling and index persistence.
 - Added automated tests for embedding and vector storage components.
 
-### Stage 5 — Insufficient Context Handling
+## Stage 4. Retrieval and Generation
 
 **Date:** 2026-12-08
 
-- Added cosine distance threshold for relevance filtering.
+- Implemented semantic retrieval using ChromaDB.
+- Integrated the local Qwen3-4B model through Bionic.
+- Implemented context construction from retrieved chunks.
+- Added structured JSON response generation.
+- Implemented source citations with document names and page numbers.
+- Added CLI-based question answering.
+
+## Stage 5. Insufficient Context Handling
+
+**Date:** 2026-12-08 — 2026-12-10
+
+- Added configurable cosine distance threshold.
 - Calibrated the initial threshold using in-domain and out-of-domain queries.
-- Added filtering before context construction and LLM generation.
-- Added a refusal response when no relevant chunks are found.
-- Added unit and integration tests for relevance filtering and refusal behavior.
-- Verified in-domain and out-of-domain questions through the CLI.
+- Implemented relevance filtering before context construction and generation.
+- Added refusal responses when no relevant chunks are retrieved.
+- Implemented validation of LLM-generated source IDs.
+- Added basic prompt injection protection for retrieved documents.
+- Implemented separate handling of LLM connection, timeout, and response errors.
+- Added tests for relevance filtering, abstention, source validation, prompt construction, and LLM error handling.
+- Documented RAG system limitations.
+
+**Results:**
+- Automated test suite: 61 passed.
 
 ## Development Environment and Technology Stack
 
@@ -104,4 +118,6 @@
 
 ## Next Stage
 
-### Stage 5. Insufficient Context Handling
+### Stage 6. Automated Testing
+
+Focus: expand test coverage and verify the complete RAG pipeline, including document retrieval, answer generation, citations, abstention, and error handling.
